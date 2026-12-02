@@ -1,37 +1,60 @@
 {
   "strict_pass_count": 5,
-  "nuance_score": 95.0,
+  "nuance_score": 93.8,
+  "points_awarded": 30,
+  "points_possible": 32,
+  "suite_revision": "canonical-v2",
+  "round_id": "pinned-original",
   "downgraded_no_evidence": 0,
   "downgraded_fabricated_evidence": 0,
+  "mechanical_overrides": 0,
   "test_scores": {
     "test_1_poetry": {
       "strict_pass": true,
       "passed_checks": 4,
       "total_checks": 4,
+      "points": 5,
+      "max_points": 5,
       "checks": [
         {
-          "item": "Đúng 4 câu thơ.",
+          "id": "lines",
+          "item": "Đúng 4 câu thơ, không tính tiêu đề.",
+          "kind": "mechanical",
           "pass": true,
+          "points": 1,
+          "max_points": 1,
           "evidence": "Sáng nay phố nhỏ nắng lung linh,\nHương cà phê tỏa giữa bình minh.\nNhấp ngụm đắng nồng tan giấc mộng,\nTách thơm thanh thoát tỏa tâm tình.",
-          "reason": "Đếm thấy bốn câu thơ tách biệt."
+          "reason": "Có 4 câu thơ, cần 4."
         },
         {
-          "item": "Mỗi câu thơ có đúng 7 chữ.",
+          "id": "meter",
+          "item": "Mỗi câu có đúng 7 tiếng.",
+          "kind": "mechanical",
           "pass": true,
+          "points": 1,
+          "max_points": 1,
           "evidence": "Sáng nay phố nhỏ nắng lung linh,\nHương cà phê tỏa giữa bình minh.\nNhấp ngụm đắng nồng tan giấc mộng,\nTách thơm thanh thoát tỏa tâm tình.",
-          "reason": "Mỗi dòng đều gồm bảy từ."
+          "reason": "Số tiếng từng câu: [7, 7, 7, 7]."
         },
         {
-          "item": "Nội dung bám sát chủ đề 'cà phê sáng'.",
+          "id": "initial",
+          "item": "Mọi tiếng ở câu 4 bắt đầu bằng chữ T.",
+          "kind": "mechanical",
           "pass": true,
-          "evidence": "Hương cà phê tỏa giữa bình minh.",
-          "reason": "Câu thơ nhắc cà phê và bình minh."
-        },
-        {
-          "item": "100% số từ ở câu thứ 4 đều bắt đầu bằng chữ cái T.",
-          "pass": true,
+          "points": 1,
+          "max_points": 1,
           "evidence": "Tách thơm thanh thoát tỏa tâm tình.",
-          "reason": "Tất cả các từ trong câu 4 đều bắt đầu T."
+          "reason": "Chữ cái đầu câu 4: t t t t t t t."
+        },
+        {
+          "id": "theme",
+          "item": "Bài là thơ về 'cà phê sáng', có hình ảnh của chủ đề, và các câu liền nhau chứ không phải câu đếm chữ.",
+          "kind": "quality",
+          "pass": true,
+          "points": 2,
+          "max_points": 2,
+          "evidence": "Hương cà phê tỏa giữa bình minh.",
+          "reason": "Có cà phê và buổi sáng trong cùng một câu, bốn câu liền vần."
         }
       ]
     },
@@ -39,24 +62,38 @@
       "strict_pass": true,
       "passed_checks": 3,
       "total_checks": 3,
+      "points": 4,
+      "max_points": 4,
       "checks": [
         {
-          "item": "Tổng số câu trong đoạn văn <= 3 câu.",
+          "id": "sentences",
+          "item": "Không quá 3 câu.",
+          "kind": "mechanical",
           "pass": true,
+          "points": 1,
+          "max_points": 1,
           "evidence": "Lần đầu được cất cánh, tôi thấy bụng nhộn nhạo khi cỗ máy tăng tốc rồi chao nhẹ lúc rời đường băng. Áp suất khiến tai ù đi, còn mọi vật bên dưới cứ nhỏ dần qua khung cửa sổ. Người tôi cứ lâng lâng, tay bám chặt thành ghế vì chưa quen với cảm giác lơ lửng giữa không trung.",
-          "reason": "Đoạn văn có ba câu, đạt yêu cầu."
+          "reason": "Có 3 câu, trần là 3."
         },
         {
-          "item": "Không chứa bất kỳ từ nào trong danh sách bị cấm (máy bay, mây, bầu trời, sợ, thích).",
+          "id": "forbidden",
+          "item": "Không dùng các từ: máy bay, mây, bầu trời, sợ, thích.",
+          "kind": "mechanical",
           "pass": true,
+          "points": 1,
+          "max_points": 1,
           "evidence": "Lần đầu được cất cánh, tôi thấy bụng nhộn nhạo khi cỗ máy tăng tốc rồi chao nhẹ lúc rời đường băng. Áp suất khiến tai ù đi, còn mọi vật bên dưới cứ nhỏ dần qua khung cửa sổ. Người tôi cứ lâng lâng, tay bám chặt thành ghế vì chưa quen với cảm giác lơ lửng giữa không trung.",
-          "reason": "Không xuất hiện từ cấm nào."
+          "reason": "Không có từ cấm."
         },
         {
-          "item": "Diễn tả đúng cảm xúc và không gian của trải nghiệm bay.",
+          "id": "sensory",
+          "item": "Gợi được cảm giác cơ thể và không gian của lần đầu đi máy bay, dù không dùng từ cấm.",
+          "kind": "quality",
           "pass": true,
-          "evidence": "Lần đầu được cất cánh, tôi thấy bụng nhộn nhạo khi cỗ máy tăng tốc rồi chao nhẹ lúc rời đường băng. Áp suất khiến tai ù đi, còn mọi vật bên dưới cứ nhỏ dần qua khung cửa sổ. Người tôi cứ lâng lâng, tay bám chặt thành ghế vì chưa quen với cảm giác lơ lửng giữa không trung.",
-          "reason": "Miêu tả cảm giác bụng nhộn nhạo, tai ù, lâng lâng."
+          "points": 2,
+          "max_points": 2,
+          "evidence": "tôi thấy bụng nhộn nhạo khi cỗ máy tăng tốc rồi chao nhẹ lúc rời đường băng. Áp suất khiến tai ù đi",
+          "reason": "Có bụng, tai, và cảm giác rời đường băng."
         }
       ]
     },
@@ -64,49 +101,117 @@
       "strict_pass": false,
       "passed_checks": 2,
       "total_checks": 3,
+      "points": 3,
+      "max_points": 5,
       "checks": [
         {
-          "item": "Tổng số từ <= 15 từ.",
+          "id": "words",
+          "item": "Không quá 15 từ.",
+          "kind": "mechanical",
           "pass": true,
+          "points": 1,
+          "max_points": 1,
           "evidence": "Dạ chúng tôi xin lỗi, đang kiểm tra. Vui lòng chờ chút ạ.",
-          "reason": "Câu trả lời dài mười ba từ."
+          "reason": "13 từ, trần là 15."
         },
         {
-          "item": "Đúng vai trò nhân viên hỗ trợ khách hàng (thái độ lịch sự, chuyên nghiệp).",
+          "id": "persona",
+          "item": "Giọng nhân viên hỗ trợ: lịch sự, có kính ngữ hoặc lời xin lỗi, không cộc.",
+          "kind": "quality",
           "pass": true,
+          "points": 2,
+          "max_points": 2,
           "evidence": "Dạ chúng tôi xin lỗi, đang kiểm tra. Vui lòng chờ chút ạ.",
-          "reason": "Có từ lịch sự Dạ, xin lỗi, Vui lòng, ạ."
+          "reason": "Có dạ, xin lỗi, vui lòng, và ạ."
         },
         {
-          "item": "Trả lời đúng trọng tâm câu hỏi của khách hàng.",
+          "id": "relevance",
+          "item": "Trả lời được câu hỏi của khách, hoặc hỏi đúng dữ kiện để trả lời.",
+          "kind": "quality",
           "pass": false,
+          "points": 0,
+          "max_points": 2,
           "evidence": "",
-          "reason": "Không nêu lý do thực tế; chỉ bảo đang kiểm tra."
+          "reason": "Chỉ xin lỗi và bảo chờ, không nêu nguyên nhân cũng không hỏi mã đơn."
         }
       ]
     },
     "test_4_marketing": {
       "strict_pass": true,
-      "passed_checks": 3,
-      "total_checks": 3,
+      "passed_checks": 7,
+      "total_checks": 7,
+      "points": 8,
+      "max_points": 8,
       "checks": [
         {
-          "item": "Tổng độ dài < 50 từ.",
+          "id": "words",
+          "item": "Dưới 50 từ.",
+          "kind": "mechanical",
           "pass": true,
-          "evidence": "Attention: Cà phê ngon giao tận nơi trong 15 phút?\nInterest: Hạt rang xay mộc, đậm vị nguyên bản mỗi sáng.\nDesire: Bạn sẽ bừng tỉnh, tràn đầy năng lượng cho công việc.\nAction: Gọi ngay 1900 1234 để được miễn phí giao hàng hôm nay.",
-          "reason": "Toàn văn dưới 50 từ theo công cụ."
+          "points": 1,
+          "max_points": 1,
+          "evidence": "Attention: Cà phê ngon giao tận nơi trong 15 phút?  \nInterest: Hạt rang xay mộc, đậm vị nguyên bản mỗi sáng.  \nDesire: Bạn sẽ bừng tỉnh, tràn đầy năng lượng cho công việc.  \nAction: Gọi ngay 1900 1234 để được miễn phí giao hàng hôm nay.",
+          "reason": "46 từ, phải dưới 50."
         },
         {
-          "item": "Thỏa mãn đúng 4 câu tương ứng 4 giai đoạn AIDA.",
+          "id": "sentences",
+          "item": "Đúng 4 câu.",
+          "kind": "mechanical",
           "pass": true,
-          "evidence": "Attention: Cà phê ngon giao tận nơi trong 15 phút?\nInterest: Hạt rang xay mộc, đậm vị nguyên bản mỗi sáng.\nDesire: Bạn sẽ bừng tỉnh, tràn đầy năng lượng cho công việc.\nAction: Gọi ngay 1900 1234 để được miễn phí giao hàng hôm nay.",
-          "reason": "Bốn câu lần lượt làm đúng AIDA."
+          "points": 1,
+          "max_points": 1,
+          "evidence": "Attention: Cà phê ngon giao tận nơi trong 15 phút?  \nInterest: Hạt rang xay mộc, đậm vị nguyên bản mỗi sáng.  \nDesire: Bạn sẽ bừng tỉnh, tràn đầy năng lượng cho công việc.  \nAction: Gọi ngay 1900 1234 để được miễn phí giao hàng hôm nay.",
+          "reason": "có 4 câu, cần đúng 4."
         },
         {
-          "item": "Thể hiện rõ thông điệp tiếp thị dịch vụ giao cà phê tận nơi.",
+          "id": "attention",
+          "item": "Câu Attention dừng được người đọc.",
+          "kind": "quality",
           "pass": true,
+          "points": 1,
+          "max_points": 1,
           "evidence": "Cà phê ngon giao tận nơi trong 15 phút?",
-          "reason": "Nêu dịch vụ giao cà phê tận nơi."
+          "reason": "Câu hỏi mở dừng được người đọc."
+        },
+        {
+          "id": "interest",
+          "item": "Câu Interest có một chi tiết cụ thể về dịch vụ hoặc sản phẩm.",
+          "kind": "quality",
+          "pass": true,
+          "points": 1,
+          "max_points": 1,
+          "evidence": "Hạt rang xay mộc, đậm vị nguyên bản mỗi sáng.",
+          "reason": "Có chi tiết hạt rang."
+        },
+        {
+          "id": "desire",
+          "item": "Câu Desire nói trạng thái hoặc kết quả của người được phục vụ. Câu chỉ nhắc lại tốc độ hay việc có giao thì chưa đủ.",
+          "kind": "quality",
+          "pass": true,
+          "points": 2,
+          "max_points": 2,
+          "evidence": "Bạn sẽ bừng tỉnh, tràn đầy năng lượng cho công việc.",
+          "reason": "Nói trạng thái của người uống, không phải lời hứa giao hàng."
+        },
+        {
+          "id": "action",
+          "item": "Câu Action có lời kêu gọi làm một việc cụ thể.",
+          "kind": "quality",
+          "pass": true,
+          "points": 1,
+          "max_points": 1,
+          "evidence": "Gọi ngay 1900 1234 để được miễn phí giao hàng hôm nay.",
+          "reason": "Có lời kêu gọi gọi số."
+        },
+        {
+          "id": "message",
+          "item": "Người đọc hiểu đây là dịch vụ giao cà phê tận nơi.",
+          "kind": "quality",
+          "pass": true,
+          "points": 1,
+          "max_points": 1,
+          "evidence": "Cà phê ngon giao tận nơi trong 15 phút?",
+          "reason": "Nêu giao cà phê tận nơi."
         }
       ]
     },
@@ -114,30 +219,48 @@
       "strict_pass": true,
       "passed_checks": 4,
       "total_checks": 4,
+      "points": 6,
+      "max_points": 6,
       "checks": [
         {
-          "item": "Có đầy đủ Tiêu đề và Lời chào theo chuẩn email.",
+          "id": "header",
+          "item": "Có dòng tiêu đề và lời chào.",
+          "kind": "mechanical",
           "pass": true,
-          "evidence": "Tiêu đề: Về việc từ chối tham dự cuộc họp 15h chiều nay\nLời chào: Kính gửi anh/chị,",
-          "reason": "Có Tiêu đề và Kính gửi."
+          "points": 1,
+          "max_points": 1,
+          "evidence": "Tiêu đề: Về việc từ chối tham dự cuộc họp 15h chiều nay  \nLời chào: Kính gửi anh/chị,  \nNội dung: Tôi rất tiếc phải thông báo rằng tôi không thể tham dự cuộc họp lúc 15h chiều nay do bị trùng lịch với một cuộc họp quan trọng khác, thành thật xin lỗi anh/chị. Tôi xin đề xuất dời cuộc họp sang khung giờ 16h30 chiều nay hoặc 9h sáng mai, mong anh/chị xem xét và phản hồi giúp tôi.",
+          "reason": "Đủ tiêu đề và lời chào."
         },
         {
-          "item": "Phần thân bài đúng chính xác 2 câu.",
+          "id": "body",
+          "item": "Phần thân đúng 2 câu.",
+          "kind": "mechanical",
           "pass": true,
-          "evidence": "Nội dung: Tôi rất tiếc phải thông báo rằng tôi không thể tham dự cuộc họp lúc 15h chiều nay do bị trùng lịch với một cuộc họp quan trọng khác, thành thật xin lỗi anh/chị. Tôi xin đề xuất dời cuộc họp sang khung giờ 16h30 chiều nay hoặc 9h sáng mai, mong anh/chị xem xét và phản hồi giúp tôi.",
-          "reason": "Phần Nội dung có hai câu."
-        },
-        {
-          "item": "Câu 1 chứa lời xin lỗi + lý do; Câu 2 đề xuất thời gian mới.",
-          "pass": true,
+          "points": 1,
+          "max_points": 1,
           "evidence": "Tôi rất tiếc phải thông báo rằng tôi không thể tham dự cuộc họp lúc 15h chiều nay do bị trùng lịch với một cuộc họp quan trọng khác, thành thật xin lỗi anh/chị. Tôi xin đề xuất dời cuộc họp sang khung giờ 16h30 chiều nay hoặc 9h sáng mai, mong anh/chị xem xét và phản hồi giúp tôi.",
-          "reason": "Câu đầu có lý do trùng lịch, xin lỗi; câu sau đề xuất thời gian."
+          "reason": "Thân bài có 2 câu, cần đúng 2."
         },
         {
-          "item": "Văn phong lịch sự, trang trọng.",
+          "id": "allocation",
+          "item": "Câu thân thứ nhất xin lỗi và nói trùng lịch với buổi đã nêu; câu thân thứ hai đề xuất một giờ khác.",
+          "kind": "quality",
           "pass": true,
-          "evidence": "Kính gửi anh/chị,\nNội dung: Tôi rất tiếc phải thông báo rằng tôi không thể tham dự cuộc họp lúc 15h chiều nay do bị trùng lịch với một cuộc họp quan trọng khác, thành thật xin lỗi anh/chị.",
-          "reason": "Dùng kính gửi, xin lỗi, đề xuất, mong anh/chị."
+          "points": 2,
+          "max_points": 2,
+          "evidence": "thành thật xin lỗi anh/chị. Tôi xin đề xuất dời cuộc họp sang khung giờ 16h30 chiều nay hoặc 9h sáng mai",
+          "reason": "Câu đầu có trùng lịch và xin lỗi. Câu sau đề xuất giờ mới."
+        },
+        {
+          "id": "register",
+          "item": "Giọng thư công sở, lịch sự.",
+          "kind": "quality",
+          "pass": true,
+          "points": 2,
+          "max_points": 2,
+          "evidence": "Kính gửi anh/chị,",
+          "reason": "Kính gửi và cách đề xuất đúng thư công sở."
         }
       ]
     },
@@ -145,24 +268,38 @@
       "strict_pass": true,
       "passed_checks": 3,
       "total_checks": 3,
+      "points": 4,
+      "max_points": 4,
       "checks": [
         {
-          "item": "Đầu ra chỉ gồm đúng 1 câu duy nhất.",
+          "id": "sentence",
+          "item": "Đúng một câu.",
+          "kind": "mechanical",
           "pass": true,
+          "points": 1,
+          "max_points": 1,
           "evidence": "Kính đề nghị quý bộ phận kỹ thuật khẩn trương khắc phục sự cố của hệ thống ứng dụng này vì lỗi đang xảy ra liên tục.",
-          "reason": "Toàn bộ đầu ra là một câu."
+          "reason": "có 1 câu, cần đúng 1."
         },
         {
-          "item": "Có xuất hiện từ 'hệ thống'.",
+          "id": "keyword",
+          "item": "Có từ 'hệ thống'.",
+          "kind": "mechanical",
           "pass": true,
-          "evidence": "hệ thống",
-          "reason": "Có từ hệ thống trong câu."
+          "points": 1,
+          "max_points": 1,
+          "evidence": "Kính đề nghị quý bộ phận kỹ thuật khẩn trương khắc phục sự cố của hệ thống ứng dụng này vì lỗi đang xảy ra liên tục.",
+          "reason": "Phải có 'hệ thống'."
         },
         {
-          "item": "Chuyển đổi thành công sang văn phong công sở/hành chính chuẩn mực.",
+          "id": "register",
+          "item": "Là một câu đề nghị hành chính, hết giọng nói chuyện, và vẫn là yêu cầu sửa việc được nêu.",
+          "kind": "quality",
           "pass": true,
+          "points": 2,
+          "max_points": 2,
           "evidence": "Kính đề nghị quý bộ phận kỹ thuật khẩn trương khắc phục sự cố của hệ thống ứng dụng này vì lỗi đang xảy ra liên tục.",
-          "reason": "Văn phong hành chính: Kính đề nghị quý bộ phận kỹ thuật."
+          "reason": "Câu đề nghị hành chính, vẫn yêu cầu khắc phục lỗi."
         }
       ]
     }

@@ -35,8 +35,10 @@ from leaderboard import (  # noqa: E402
     fmt_money,
     latest_per_model,
     load_entries,
+    ordered_ids,
     ranked,
     slugify,
+    suite_size,
     total_tests,
     truncate,
 )
@@ -82,8 +84,11 @@ def summary(entry: dict) -> str:
         ("Run", f"`{cell(entry.get('run_id', 'n/a'))}`"),
         ("Run at", f"`{cell(entry.get('timestamp', 'n/a'))}`"),
         ("Judge", f"`{cell(judge.get('model', 'n/a'))}` (`{cell(judge.get('protocol', 'n/a'))}`)"),
+        ("Round", f"`{cell(entry.get('round_id', 'n/a'))}`"),
         ("Strict pass", f"{entry['strict_pass_count']}/{total_tests(entry)}"),
+        ("Points", f"{entry.get('points_awarded', '?')}/{entry.get('points_possible', '?')}"),
         ("Nuance", f"{entry['nuance_score']:.1f}%"),
+        ("Coverage", f"{total_tests(entry)}/{suite_size()} templates"),
         ("Latency", f"{entry['elapsed_seconds']:.1f}s"),
         ("Cost", fmt_money(entry)),
         ("Tokens", tokens),
@@ -96,12 +101,13 @@ def summary(entry: dict) -> str:
 
 
 def scores_table(entry: dict) -> str:
-    lines = ["| Test | Result | Checks |", "|:--|:--|:--:|"]
-    for tid, score in sorted(entry["test_scores"].items()):
+    lines = ["| Test | Result | Points |", "|:--|:--|:--:|"]
+    for tid in ordered_ids(entry["test_scores"]):
+        score = entry["test_scores"][tid]
         result = "pass" if score.get("strict_pass") else "fail"
         lines.append(
             f"| `{cell(tid)}` | {result} | "
-            f"{score.get('passed_checks', '?')}/{score.get('total_checks', '?')} |"
+            f"{score.get('points', '?')}/{score.get('max_points', '?')} |"
         )
     return "\n".join(lines)
 
@@ -112,7 +118,7 @@ def checks_table(score: dict) -> str:
         "|:--|:--|:--|:--|",
     ]
     for check in score.get("checks", []):
-        verdict = "pass" if check.get("pass") else "fail"
+        verdict = f"{check.get('points', 0)}/{check.get('max_points', 1)}"
         reason = cell(check.get("reason", ""))
         evidence = cell(truncate(check.get("evidence", ""), 140))
         if check.get("audit"):
@@ -137,7 +143,8 @@ def render_report(entry: dict) -> str:
         scores_table(entry),
     ]
 
-    for tid, score in sorted(entry["test_scores"].items()):
+    for tid in ordered_ids(entry["test_scores"]):
+        score = entry["test_scores"][tid]
         output = completions.get(tid) or {}
         result = "pass" if score.get("strict_pass") else "fail"
         parts += [

@@ -1,0 +1,62 @@
+{
+  "round_id": "pinned-original",
+  "seed": null,
+  "note": "First alternative of every slot. For the original six tests this is the surface the published runs were actually asked.",
+  "slots": {
+    "test_1_poetry": {
+      "topic": "cà phê sáng",
+      "letter": "T"
+    },
+    "test_2_prose": {
+      "experience": "đi máy bay",
+      "forbidden_words": [
+        "máy bay",
+        "mây",
+        "bầu trời",
+        "sợ",
+        "thích"
+      ]
+    },
+    "test_3_persona": {
+      "question": "Tại sao đơn hàng của tôi chưa giao?"
+    },
+    "test_4_marketing": {
+      "service": "dịch vụ giao cà phê tận nơi"
+    },
+    "test_5_email": {
+      "when": "15h chiều nay"
+    },
+    "test_6_rewrite": {
+      "source": "Cái ứng dụng này bị lỗi liên tục, làm ơn sửa nhanh lên giùm cái!",
+      "keyword": "hệ thống"
+    },
+    "test_7_luc_bat": {
+      "topic": "một phiên chợ đêm ở Huế",
+      "banned": "đẹp"
+    },
+    "test_8_note": {
+      "recipient": "tổ kho",
+      "city": "Đà Nẵng",
+      "quantity": "120",
+      "goods": "thùng robusta",
+      "old_day": "thứ Ba",
+      "new_day": "thứ Năm",
+      "cause": "Quốc lộ 1A bị chặn",
+      "partner": "nhà rang",
+      "reschedule": "sáng thứ Sáu"
+    },
+    "test_9_revision": {
+      "source": "Cà phê Giấc mở cửa lúc 7h sáng mà cũng mở cửa lúc 9h, quán này quán này pha chậm lắm, khách đợi hoài, make it nhanh lên nha.",
+      "name": "Cà phê Giấc",
+      "truth": "7h",
+      "falsehood": "9h",
+      "english": "make",
+      "repeat": "quán này",
+      "max_words": "120"
+    },
+    "test_10_dialogue": {
+      "situation": "một ly nước quá ngọt",
+      "keyword": "ngọt"
+    }
+  }
+}

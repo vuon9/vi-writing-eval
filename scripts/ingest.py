@@ -20,9 +20,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "leaderboard.json"
+sys.path.insert(0, str(ROOT / "skills" / "vi-writing-eval" / "scripts"))
 
-REQUIRED_SCORE_FIELDS = ("strict_pass_count", "nuance_score", "test_scores")
-
+from scoring import SuiteError, assemble_entry, audit_scores, load_suite, verdict_delta  # noqa: E402
 
 def load_json(path: Path) -> dict:
     try:
@@ -44,31 +44,32 @@ def build_entry(run: dict, scores: dict, args) -> dict:
     meta = run.get("metadata") or {}
     if not meta.get("model"):
         raise SystemExit("error: run file has no metadata.model")
-    missing = [f for f in REQUIRED_SCORE_FIELDS if f not in scores]
-    if missing:
-        raise SystemExit(f"error: scores file is missing: {', '.join(missing)}")
-
-    outputs = run.get("outputs") or []
-    return {
-        "run_id": run.get("run_id", args.run.stem),
-        "model": meta["model"],
-        "provider": meta.get("provider", "unknown"),
-        "timestamp": run.get("timestamp"),
-        "strict_pass_count": scores["strict_pass_count"],
-        "nuance_score": round(float(scores["nuance_score"]), 1),
-        "elapsed_seconds": meta.get("elapsed_seconds", 0.0),
-        "cost_usd": meta.get("cost_usd", 0.0),
-        "prompt_tokens": meta.get("prompt_tokens", 0),
-        "completion_tokens": meta.get("completion_tokens", 0),
-        "reasoning_tokens": sum(o.get("reasoning_tokens", 0) for o in outputs),
-        "judge": {
-            "model": args.judge_model,
-            "protocol": args.judge_protocol,
-        },
-        "source_run": rel(args.run),
-        "source_scores": rel(args.scores),
-        "test_scores": scores["test_scores"],
-    }
+    try:
+        suite = load_suite()
+        audited = audit_scores(run, scores)
+    except SuiteError as exc:
+        raise SystemExit(f"error: {exc}")
+    if args.judge_protocol != suite.get("protocol"):
+        raise SystemExit(
+            f"error: this suite is judged under {suite.get('protocol')}, not {args.judge_protocol}"
+        )
+    delta = verdict_delta(scores, audited)
+    if delta:
+        preview = "\n".join(f"  - {line}" for line in delta[:12])
+        raise SystemExit(
+            "error: scores file is not the audited verdict. "
+            "Run judge_run.py audit and write that file before ingest.\n" + preview
+        )
+    if not run.get("run_id"):
+        run = {**run, "run_id": args.run.stem}
+    return assemble_entry(
+        run,
+        audited,
+        judge_model=args.judge_model,
+        judge_protocol=args.judge_protocol,
+        source_run=rel(args.run),
+        source_scores=rel(args.scores),
+    )
 
 
 def main() -> int:
