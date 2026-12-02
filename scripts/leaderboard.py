@@ -6,6 +6,7 @@ two views can never disagree about what the data says.
 """
 
 import json
+import sys
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -13,12 +14,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "leaderboard.json"
 REPORTS_DIR = ROOT / "reports"
+sys.path.insert(0, str(ROOT / "skills" / "vi-writing-eval" / "scripts"))
+
+from scoring import load_suite  # noqa: E402
 
 REQUIRED_FIELDS = (
     "model",
     "provider",
     "strict_pass_count",
     "nuance_score",
+    "points_awarded",
+    "points_possible",
+    "suite_revision",
+    "round_id",
     "elapsed_seconds",
     "cost_usd",
     "test_scores",
@@ -118,6 +126,21 @@ def compute_badges(entries: list[dict]) -> None:
 
 def total_tests(entry: dict) -> int:
     return len(entry["test_scores"])
+
+
+def suite_size() -> int:
+    return len(load_suite()["tests"])
+
+
+def suite_revision() -> str:
+    return str(load_suite().get("revision") or "")
+
+
+def ordered_ids(test_ids, catalog: list[str] | None = None) -> list[str]:
+    """Suite order, so test_10 stays after test_9."""
+    catalog = catalog if catalog is not None else [test["id"] for test in load_suite()["tests"]]
+    rank = {test_id: index for index, test_id in enumerate(catalog)}
+    return sorted(test_ids, key=lambda test_id: (rank.get(test_id, 10**6), test_id))
 
 
 def cell(value: object) -> str:

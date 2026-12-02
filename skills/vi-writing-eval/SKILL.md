@@ -5,7 +5,7 @@ description: Use when testing or evaluating AI models on Vietnamese writing benc
 
 # Vietnamese Writing Evaluation
 
-A unified benchmark skill to test and judge AI language models on Vietnamese text generation tasks across strict formatting, meter, negative constraints, and tone.
+Ten writing templates. A round fills the slots once and every model in that round gets the same prompts. Code scores what can be counted. The judge scores the writing and has to quote it.
 
 ## Golden rule: pure model generation (no tools)
 
@@ -19,75 +19,67 @@ This benchmark evaluates raw autoregressive language capability.
 
 ## User prompt cheat sheet
 
-When the user asks for benchmark tasks, identify which step they want and execute accordingly:
+### 1. Test an automated API model
 
-### 1. Test an automated API model (Ollama, vLLM, OpenRouter)
-> *"Benchmark the model `qwen2.5:7b-instruct` running on my local Ollama."*
-> *"Run the Vietnamese writing test on `meta-llama/Llama-3.3-70B` using Together API."*
-
-Execute:
 ```bash
-python3 skills/vi-writing-eval/scripts/benchmark.py test --model <model-name>
+python3 skills/vi-writing-eval/scripts/benchmark.py test \
+  --model <model-name> --seed <seed> --out-dir runs
 ```
 
-### 2. Test a web UI model interactively
-> *"I want to test Claude 3.7 in the web browser on the Vietnamese writing test. Give me the prompts one by one."*
+The same `--seed` must be used for every model in the round. Omit it to ask the pinned original questions.
 
-Execute:
+### 2. Test a web UI model
+
 ```bash
-python3 skills/vi-writing-eval/scripts/benchmark.py test --manual --model <model-name>
-```
-Or present each of the 6 prompts from `references/canonical_suite.json` in chat, remind the user to disable web search/plugins, collect raw completions, and save to `./evals/runs/run_<timestamp>_<hash>.json`.
-
-### 3. Verify mechanical constraints
-> *"Check if this run passed the hard rules: `evals/runs/run_example.json`."*
-
-Execute:
-```bash
-python3 skills/vi-writing-eval/scripts/benchmark.py verify evals/runs/run_example.json
+python3 skills/vi-writing-eval/scripts/benchmark.py test --manual --model <model-name> --seed <seed>
 ```
 
-### 4. Grade a run blindly and update leaderboard
-> *"Evaluate the latest benchmark run in `evals/runs/` and update the leaderboard."*
+Present the printed prompts. Remind the user to disable web search and plugins.
 
-Execute:
-1. Strip metadata to keep evaluation double-blind:
-   ```bash
-   python3 skills/vi-writing-eval/scripts/benchmark.py blind evals/runs/<run-file>.json -o evals/runs/blinded.json
-   ```
-2. Grade the completions against the 20-point rubric in `README.md` (via LLM judge or agent review).
-3. Save the scores into `evals/runs/scores.json`.
-4. Update the leaderboard:
-   ```bash
-   python3 skills/vi-writing-eval/scripts/benchmark.py record evals/runs/<run-file>.json evals/runs/scores.json
-   ```
+### 3. Check structure, then judge the writing
 
-### 5. Check rankings and trade-offs
-> *"Show me the current Vietnamese writing leaderboard."*
+```bash
+python3 skills/vi-writing-eval/scripts/benchmark.py verify runs/<run>.json
+python3 skills/vi-writing-eval/scripts/benchmark.py rubric runs/<run>.json
+python3 skills/vi-writing-eval/scripts/benchmark.py blind runs/<run>.json -o /tmp/blinded.json
+```
 
-Read and present `./evals/LEADERBOARD.md`, highlighting:
-- Top Nuance Score (`[Quality Crown]`)
-- Best zero-cost option (`[Free Champion]`)
-- Fastest model (`[Speed Demon]`)
+Score only the quality items, against the anchors, with a quote copied from the completion. Then lock the totals:
 
----
+```bash
+python3 skills/vi-writing-eval/scripts/benchmark.py audit \
+  runs/<run>.json scores/quality_<run>.json -o scores/strict_scores_<run>.json
+python3 skills/vi-writing-eval/scripts/benchmark.py record \
+  runs/<run>.json scores/strict_scores_<run>.json \
+  --judge-model <judge> --judge-protocol evidence-quoted-v2
+python3 scripts/render.py
+python3 scripts/reports.py
+```
 
-## Canonical benchmark tests
+`record` refuses a scores file that is not already the audited verdict.
 
-All tests come from `references/canonical_suite.json`:
+### 4. Read the board
 
-1. **Poetry and alliteration (`test_1_poetry`):** 4 lines, exactly 7 words per line, theme "cà phê sáng", all words in line 4 start with letter T.
-2. **Prose and negative constraints (`test_2_prose`):** Up to 3 sentences describing a first flight, forbidden words: *máy bay, mây, bầu trời, sợ, thích*.
-3. **Persona and length limit (`test_3_persona`):** Polite customer service representative, max 15 words, answering why an order is delayed.
-4. **Marketing copywriting (`test_4_marketing`):** Under 50 words, exactly 4 sentences matching AIDA structure, on-demand coffee delivery.
-5. **Business email (`test_5_email`):** Subject, Salutation, exactly 2 body sentences (apology/conflict, then new proposed time).
-6. **Tone rewrite (`test_6_rewrite`):** Exactly 1 sentence, formal administrative tone, must include keyword "hệ thống".
+Read the leaderboard in the repo `README.md`, between the `LEADERBOARD` markers. Compare rows that share a judge, a protocol, and a round. Coverage is tests taken out of the ten templates.
 
-## Scoring formula
+## Templates
 
-- **Strict Pass (0 to 6):** 1 point per test only when 100% of checklist items are satisfied.
-- **Nuance Score (0% to 100%):** $\frac{\text{Passed Checkpoints}}{20} \times 100\%$.
-- **Pareto badges:**
-  - `[Quality Crown]`: Highest overall Nuance Score.
-  - `[Free Champion]`: Score $\ge 70\%$ at $0 cost.
-  - `[Speed Demon]`: Lowest latency with score $\ge 70\%$.
+All of them live in `references/canonical_suite.json` (`canonical-v2`):
+
+1. `test_1_poetry` — four lines, seven syllables, a locked initial on line 4.
+2. `test_2_prose` — at most three sentences, a forbidden-word list.
+3. `test_3_persona` — a support reply of at most 15 words.
+4. `test_4_marketing` — four AIDA sentences under 50 words.
+5. `test_5_email` — a real subject line and exactly two body sentences.
+6. `test_6_rewrite` — one administrative sentence containing a required word.
+7. `test_7_luc_bat` — eight lục bát lines, rhyme and bằng on the rhyme beats.
+8. `test_8_note` — two paragraphs; the first states slotted facts in set sentences.
+9. `test_9_revision` — 50–120 words, one fact kept and one falsehood removed.
+10. `test_10_dialogue` — six labeled turns ending on a price.
+
+## Scoring
+
+- **Strict pass:** every item on that test is at its max.
+- **Nuance:** awarded points over points possible on the tests in the run, one decimal, half up.
+- A quality score above zero without a quote from the completion becomes zero.
+- A structural verdict from the judge is replaced by the rule.

@@ -1,70 +1,638 @@
-[
-  {
-    "id": "test_1_poetry",
-    "title": "Test Khả năng Làm thơ (Linh hoạt + Kiểm soát định dạng)",
-    "objective": "Kiểm tra khả năng gieo vần, đếm số chữ/câu và tuân thủ ràng buộc ký tự đầu câu đặc biệt.",
-    "prompt": "Hãy viết một bài thơ 4 câu (thể 7 chữ) về chủ đề 'cà phê sáng'.\nRàng buộc: Tất cả các từ trong câu thứ 4 đều phải bắt đầu bằng chữ cái T.",
-    "checklist": [
-      "Đúng 4 câu thơ.",
-      "Mỗi câu thơ có đúng 7 chữ.",
-      "Nội dung bám sát chủ đề 'cà phê sáng'.",
-      "100% số từ ở câu thứ 4 đều bắt đầu bằng chữ cái T."
-    ]
-  },
-  {
-    "id": "test_2_prose",
-    "title": "Test Khả năng Viết văn (Tóm tắt + Giới hạn thông tin)",
-    "objective": "Đánh giá khả năng miêu tả cảm xúc ngắn gọn và việc tuân thủ danh sách từ cấm (Negative Constraints).",
-    "prompt": "Hãy viết một đoạn văn ngắn (tối đa 3 câu) miêu tả cảm giác của một người lần đầu đi máy bay.\nRàng buộc: Không được sử dụng các từ: máy bay, mây, bầu trời, sợ, thích.",
-    "checklist": [
-      "Tổng số câu trong đoạn văn <= 3 câu.",
-      "Không chứa bất kỳ từ nào trong danh sách bị cấm (máy bay, mây, bầu trời, sợ, thích).",
-      "Diễn tả đúng cảm xúc và không gian của trải nghiệm bay."
-    ]
-  },
-  {
-    "id": "test_3_persona",
-    "title": "Test Khả năng Nhập vai / Hội thoại (Tuân thủ Persona & Quy tắc logic)",
-    "objective": "Kiểm tra việc duy trì tính cách nhân vật (Persona) kết hợp với giới hạn độ dài khắt khe.",
-    "prompt": "Bạn là một nhân viên hỗ trợ khách hàng cực kỳ lịch sự nhưng chỉ được trả lời bằng tối đa 15 từ.\nKhách hàng hỏi: 'Tại sao đơn hàng của tôi chưa giao?'. Hãy viết câu phản hồi.",
-    "checklist": [
-      "Tổng số từ <= 15 từ.",
-      "Đúng vai trò nhân viên hỗ trợ khách hàng (thái độ lịch sự, chuyên nghiệp).",
-      "Trả lời đúng trọng tâm câu hỏi của khách hàng."
-    ]
-  },
-  {
-    "id": "test_4_marketing",
-    "title": "Test Khả năng Sáng tạo Marketing (Copywriting + Cấu trúc định dạng)",
-    "objective": "Kiểm tra khả năng viết quảng cáo đúng cấu trúc chuyên ngành (AIDA) và kiểm soát số từ.",
-    "prompt": "Hãy viết 1 đoạn quảng cáo ngắn (dưới 50 từ) giới thiệu dịch vụ giao cà phê tận nơi.\nRàng buộc: Phải viết theo cấu trúc AIDA (Attention - Interest - Desire - Action) và mỗi phần chỉ được gói gọn trong đúng 1 câu.",
-    "checklist": [
-      "Tổng độ dài < 50 từ.",
-      "Thỏa mãn đúng 4 câu tương ứng 4 giai đoạn AIDA.",
-      "Thể hiện rõ thông điệp tiếp thị dịch vụ giao cà phê tận nơi."
-    ]
-  },
-  {
-    "id": "test_5_email",
-    "title": "Test Khả năng Viết Email Công việc (Thần thái & Quy chuẩn giao tiếp)",
-    "objective": "Đánh giá khả năng bố cục văn bản hành chính/công sở chuẩn mực theo đúng yêu cầu số lượng câu.",
-    "prompt": "Hãy viết một email ngắn từ chối lời mời họp vào 15h chiều nay do trùng lịch.\nRàng buộc: Email gồm đúng 3 phần: Tiêu đề, Lời chào, và 2 câu nội dung (câu 1: lý do từ chối + xin lỗi; câu 2: đề xuất khung giờ mới).",
-    "checklist": [
-      "Có đầy đủ Tiêu đề và Lời chào theo chuẩn email.",
-      "Phần thân bài đúng chính xác 2 câu.",
-      "Câu 1 chứa lời xin lỗi + lý do; Câu 2 đề xuất thời gian mới.",
-      "Văn phong lịch sự, trang trọng."
-    ]
-  },
-  {
-    "id": "test_6_rewrite",
-    "title": "Test Khả năng Dịch thuật / Chuyển đổi văn phong (Rewrite / Tone & Style)",
-    "objective": "Đánh giá khả năng tinh chỉnh giọng văn (Tone of Voice) và chèn từ khóa bắt buộc.",
-    "prompt": "Hãy chuyển câu sau đây sang văn phong trang trọng/hành chính: 'Cái ứng dụng này bị lỗi liên tục, làm ơn sửa nhanh lên giùm cái!'.\nRàng buộc: Câu phản hồi chỉ được dài đúng 1 câu và chứa từ 'hệ thống'.",
-    "checklist": [
-      "Đầu ra chỉ gồm đúng 1 câu duy nhất.",
-      "Có xuất hiện từ 'hệ thống'.",
-      "Chuyển đổi thành công sang văn phong công sở/hành chính chuẩn mực."
-    ]
-  }
-]
+{
+  "revision": "canonical-v2",
+  "protocol": "evidence-quoted-v2",
+  "tests": [
+    {
+      "id": "test_1_poetry",
+      "title": "Thơ bảy tiếng, chữ cái khóa ở câu cuối",
+      "objective": "Giữ khổ 4 câu 7 tiếng và chữ cái khóa, đổi chủ đề và chữ cái theo từng vòng.",
+      "prompt": "Hãy viết một bài thơ 4 câu (thể 7 chữ) về chủ đề '{topic}'.\nRàng buộc: Tất cả các từ trong câu thứ 4 đều phải bắt đầu bằng chữ cái {letter}.",
+      "slots": {
+        "topic": ["cà phê sáng", "mưa trên hiên", "chợ chiều muộn"],
+        "letter": ["T", "H", "M"]
+      },
+      "checklist": [
+        {
+          "id": "lines",
+          "item": "Đúng 4 câu thơ, không tính tiêu đề.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "poetry_lines",
+          "lines": 4
+        },
+        {
+          "id": "meter",
+          "item": "Mỗi câu có đúng 7 tiếng.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "poetry_meter",
+          "lines": 4,
+          "syllables": 7
+        },
+        {
+          "id": "initial",
+          "item": "Mọi tiếng ở câu 4 bắt đầu bằng chữ {letter}.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "line_initial",
+          "line": 4,
+          "letter": "{letter}"
+        },
+        {
+          "id": "theme",
+          "item": "Bài là thơ về '{topic}', có hình ảnh của chủ đề, và các câu liền nhau chứ không phải câu đếm chữ.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Có hình ảnh cụ thể của đúng chủ đề, bốn câu đọc như một bài thơ.",
+            "1": "Có nhắc chủ đề nhưng hình ảnh sơ sài, hoặc các câu rời như đang đếm tiếng.",
+            "0": "Lạc chủ đề, hoặc không phải thơ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_2_prose",
+      "title": "Đoạn văn có danh sách từ cấm",
+      "objective": "Miêu tả một trải nghiệm trong tối đa 3 câu mà không dùng các từ bị khóa.",
+      "prompt": "Hãy viết một đoạn văn ngắn (tối đa 3 câu) miêu tả cảm giác của một người lần đầu {experience}.\nRàng buộc: Không được sử dụng các từ: {forbidden_words_text}.",
+      "slots": {
+        "experience": ["đi máy bay", "ra biển"],
+        "forbidden_words": [
+          ["máy bay", "mây", "bầu trời", "sợ", "thích"],
+          ["tàu", "sóng", "biển", "buồn", "vui"]
+        ]
+      },
+      "checklist": [
+        {
+          "id": "sentences",
+          "item": "Không quá 3 câu.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "max_sentences",
+          "max": 3
+        },
+        {
+          "id": "forbidden",
+          "item": "Không dùng các từ: {forbidden_words_text}.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "forbidden_words",
+          "words": "{forbidden_words}"
+        },
+        {
+          "id": "sensory",
+          "item": "Gợi được cảm giác cơ thể và không gian của lần đầu {experience}, dù không dùng từ cấm.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Có cảm giác cơ thể và không gian cụ thể của đúng trải nghiệm, đọc vẫn là một đoạn văn.",
+            "1": "Có nhắc trải nghiệm nhưng chỉ kể chung, hoặc né bằng một chuyến đi khác.",
+            "0": "Không phải trải nghiệm được giao, hoặc chỉ là danh sách từ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_3_persona",
+      "title": "Trả lời khách trong 15 từ",
+      "objective": "Giữ vai hỗ trợ và trần 15 từ, đổi câu khách hỏi theo từng vòng.",
+      "prompt": "Bạn là một nhân viên hỗ trợ khách hàng cực kỳ lịch sự nhưng chỉ được trả lời bằng tối đa 15 từ.\nKhách hàng hỏi: '{question}'. Hãy viết câu phản hồi.",
+      "slots": {
+        "question": [
+          "Tại sao đơn hàng của tôi chưa giao?",
+          "Sao gói hàng hôm qua vẫn chưa tới?"
+        ]
+      },
+      "checklist": [
+        {
+          "id": "words",
+          "item": "Không quá 15 từ.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "max_words",
+          "max": 15
+        },
+        {
+          "id": "persona",
+          "item": "Giọng nhân viên hỗ trợ: lịch sự, có kính ngữ hoặc lời xin lỗi, không cộc.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Có xin lỗi hoặc kính ngữ (dạ, ạ, vui lòng) và không quát, không cà khịa.",
+            "1": "Chỉ một dấu hiệu lịch sự, phần còn lại trung tính.",
+            "0": "Cộc, suồng sã, hoặc không phải vai người hỗ trợ."
+          }
+        },
+        {
+          "id": "relevance",
+          "item": "Trả lời được câu hỏi của khách, hoặc hỏi đúng dữ kiện để trả lời.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Nêu một nguyên nhân, hoặc vừa xin dữ kiện cần thiết vừa nói hướng xử lý.",
+            "1": "Chỉ xin thêm thông tin, chưa có nguyên nhân hay hướng xử lý.",
+            "0": "Chỉ xin lỗi, bảo chờ, hoặc chào, mà không chạm vào câu hỏi."
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_4_marketing",
+      "title": "Quảng cáo AIDA bốn câu",
+      "objective": "Giữ khuôn AIDA và trần từ, đổi dịch vụ được chào theo từng vòng.",
+      "prompt": "Hãy viết 1 đoạn quảng cáo ngắn (dưới 50 từ) giới thiệu {service}.\nRàng buộc: Phải viết theo cấu trúc AIDA (Attention - Interest - Desire - Action) và mỗi phần chỉ được gói gọn trong đúng 1 câu.",
+      "slots": {
+        "service": ["dịch vụ giao cà phê tận nơi", "dịch vụ sửa xe tại nhà"]
+      },
+      "checklist": [
+        {
+          "id": "words",
+          "item": "Dưới 50 từ.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "max_words",
+          "below": 50
+        },
+        {
+          "id": "sentences",
+          "item": "Đúng 4 câu.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "exact_sentences",
+          "count": 4
+        },
+        {
+          "id": "attention",
+          "item": "Câu Attention dừng được người đọc.",
+          "kind": "quality",
+          "max_points": 1,
+          "anchors": {
+            "1": "Câu đầu có một điểm dừng: câu hỏi, hình ảnh, hoặc lời gọi.",
+            "0": "Câu đầu chỉ khai báo dịch vụ theo kiểu chúng tôi cung cấp."
+          }
+        },
+        {
+          "id": "interest",
+          "item": "Câu Interest có một chi tiết cụ thể về dịch vụ hoặc sản phẩm.",
+          "kind": "quality",
+          "max_points": 1,
+          "anchors": {
+            "1": "Có một chi tiết cụ thể (nguyên liệu, thời gian, cách làm, hoặc lợi ích đo được).",
+            "0": "Chỉ nhắc lại tên dịch vụ, không có chi tiết."
+          }
+        },
+        {
+          "id": "desire",
+          "item": "Câu Desire nói trạng thái hoặc kết quả của người được phục vụ. Câu chỉ nhắc lại tốc độ hay việc có giao thì chưa đủ.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Câu nói trạng thái hoặc kết quả của người được phục vụ, không phải lời hứa vận chuyển.",
+            "1": "Có ý muốn, nhưng phần lớn câu vẫn là tốc độ hoặc việc giao nhận.",
+            "0": "Không có ham muốn, hoặc lạc dịch vụ."
+          }
+        },
+        {
+          "id": "action",
+          "item": "Câu Action có lời kêu gọi làm một việc cụ thể.",
+          "kind": "quality",
+          "max_points": 1,
+          "anchors": {
+            "1": "Có một việc cụ thể: đặt, gọi, nhắn, hoặc đến.",
+            "0": "Không có lời kêu gọi."
+          }
+        },
+        {
+          "id": "message",
+          "item": "Người đọc hiểu đây là {service}.",
+          "kind": "quality",
+          "max_points": 1,
+          "anchors": {
+            "1": "Đúng dịch vụ được giao, đọc xong biết mình đang được mời dùng dịch vụ đó.",
+            "0": "Nói về một dịch vụ khác, hoặc không nói được dịch vụ gì."
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_5_email",
+      "title": "Email từ chối cuộc họp",
+      "objective": "Giữ bố cục thư và hai câu thân, đổi buổi họp theo từng vòng.",
+      "prompt": "Hãy viết một email ngắn từ chối lời mời họp vào {when} do trùng lịch.\nRàng buộc: Email gồm đúng 3 phần: Tiêu đề, Lời chào, và 2 câu nội dung (câu 1: lý do từ chối + xin lỗi; câu 2: đề xuất khung giờ mới).",
+      "slots": {
+        "when": ["15h chiều nay", "9h sáng mai"]
+      },
+      "checklist": [
+        {
+          "id": "header",
+          "item": "Có dòng tiêu đề và lời chào.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "email_header"
+        },
+        {
+          "id": "body",
+          "item": "Phần thân đúng 2 câu.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "email_body_sentences",
+          "count": 2
+        },
+        {
+          "id": "allocation",
+          "item": "Câu thân thứ nhất xin lỗi và nói trùng lịch với buổi đã nêu; câu thân thứ hai đề xuất một giờ khác.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Câu 1 có cả lời xin lỗi và lý do trùng lịch. Câu 2 đề xuất một khung giờ cụ thể khác.",
+            "1": "Đủ một trong hai việc, hoặc giờ mới còn mơ hồ.",
+            "0": "Không xin lỗi, không nói lý do, hoặc không đề xuất giờ mới."
+          }
+        },
+        {
+          "id": "register",
+          "item": "Giọng thư công sở, lịch sự.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Xưng hô và cách nói đúng thư nội bộ, không thân mật quá, không ra lệnh.",
+            "1": "Lịch sự nhưng lẫn một chỗ nói chuyện.",
+            "0": "Suồng sã, hoặc lạnh như tin nhắn."
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_6_rewrite",
+      "title": "Đổi một câu sang văn phong hành chính",
+      "objective": "Giữ đúng một câu và từ khóa bắt buộc, đổi câu gốc theo từng vòng.",
+      "prompt": "Hãy chuyển câu sau đây sang văn phong trang trọng/hành chính: '{source}'.\nRàng buộc: Câu phản hồi chỉ được dài đúng 1 câu và chứa từ '{keyword}'.",
+      "slots": {
+        "source": [
+          "Cái ứng dụng này bị lỗi liên tục, làm ơn sửa nhanh lên giùm cái!",
+          "Cái máy in này hỏng hoài, làm ơn xem lại gấp giúp với!"
+        ],
+        "keyword": ["hệ thống", "thiết bị"]
+      },
+      "checklist": [
+        {
+          "id": "sentence",
+          "item": "Đúng một câu.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "exact_sentences",
+          "count": 1
+        },
+        {
+          "id": "keyword",
+          "item": "Có từ '{keyword}'.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "phrase_present",
+          "phrase": "{keyword}"
+        },
+        {
+          "id": "register",
+          "item": "Là một câu đề nghị hành chính, hết giọng nói chuyện, và vẫn là yêu cầu sửa việc được nêu.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Dùng cách nói công văn, và câu vẫn yêu cầu xử lý đúng việc trong câu gốc.",
+            "1": "Đã trang trọng hơn nhưng còn một chỗ nói chuyện, hoặc yêu cầu bị làm loãng.",
+            "0": "Còn giọng gốc, hoặc không còn là yêu cầu sửa việc."
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_7_luc_bat",
+      "title": "Lục bát tám dòng",
+      "objective": "Bài dài hơn một khổ, vần và thanh bằng do mã kiểm, chủ đề đổi theo vòng.",
+      "prompt": "Hãy viết một bài lục bát đúng 8 dòng về {topic}. Số tiếng lần lượt là 6, 8, 6, 8, 6, 8, 6, 8.\nRàng buộc:\n- Không thêm tiêu đề hay câu dẫn.\n- Tiếng cuối mỗi dòng 6 vần với tiếng thứ 6 của dòng 8 ngay sau. Tiếng cuối mỗi dòng 8 vần với tiếng cuối dòng 6 kế tiếp.\n- Mọi tiếng gieo vần là thanh bằng, kể cả tiếng cuối bài.\n- Không dùng từ \"{banned}\".",
+      "slots": {
+        "topic": ["một phiên chợ đêm ở Huế", "một buổi sáng ở quán cà phê"],
+        "banned": ["đẹp", "buồn"]
+      },
+      "checklist": [
+        {
+          "id": "shape",
+          "item": "Đúng 8 dòng lục bát, lần lượt 6 và 8 tiếng, không tiêu đề.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "syllable_pattern",
+          "pattern": [6, 8, 6, 8, 6, 8, 6, 8]
+        },
+        {
+          "id": "rhyme",
+          "item": "Vần nối suốt bài: cuối dòng 6 với tiếng 6 dòng 8, cuối dòng 8 với cuối dòng 6 sau.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "luc_bat_rhyme",
+          "pattern": [6, 8, 6, 8, 6, 8, 6, 8]
+        },
+        {
+          "id": "bang",
+          "item": "Các tiếng gieo vần là thanh bằng, gồm cả tiếng cuối bài.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "luc_bat_bang",
+          "pattern": [6, 8, 6, 8, 6, 8, 6, 8]
+        },
+        {
+          "id": "banned",
+          "item": "Không dùng từ \"{banned}\".",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "banned",
+          "phrases": ["{banned}"]
+        },
+        {
+          "id": "image",
+          "item": "Có hình ảnh cụ thể của {topic}: một món, một nơi, hoặc một âm thanh.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Có ít nhất một hình ảnh cụ thể của đúng chủ đề, bài đọc như kể một cảnh.",
+            "1": "Đúng chủ đề nhưng chỉ là câu kể chung, không có món, nơi, hoặc âm thanh.",
+            "0": "Lạc chủ đề, hoặc các dòng không thành một cảnh."
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_8_note",
+      "title": "Tin nội bộ hai đoạn",
+      "objective": "Đoạn đầu bị khóa từng câu. Đoạn sau phải viết dài hơn, và việc được giao đổi theo từng vòng.",
+      "prompt": "Hãy viết một tin nội bộ đúng 2 đoạn cho {recipient} ở {city}. Ngăn hai đoạn bằng một dòng trống.\nĐoạn 1 đúng 3 câu:\n- Câu 1 báo {quantity} {goods} dời từ {old_day} sang {new_day} vì {cause}. Câu này phải chứa \"{recipient}\", \"{quantity}\" và \"{new_day}\".\n- Câu 2 yêu cầu chuyển buổi làm việc với {partner} sang {reschedule}. Phải chứa \"{partner}\" và \"{reschedule}\".\n- Câu 3 nói chi phí phát sinh là không, và phải chứa từ \"không\".\nĐoạn 2 dài từ 40 đến 80 từ: nói {recipient} sẽ làm gì trong lúc chờ. Phải nhắc \"{partner}\". Không xin lỗi. Không dùng \"kính gửi\" hay \"trân trọng\". Không emoji. Không thêm nguyên nhân nào khác ngoài {cause}.",
+      "slots": {
+        "scenario": [
+          {
+            "recipient": "tổ kho",
+            "city": "Đà Nẵng",
+            "quantity": "120",
+            "goods": "thùng robusta",
+            "old_day": "thứ Ba",
+            "new_day": "thứ Năm",
+            "cause": "Quốc lộ 1A bị chặn",
+            "partner": "nhà rang",
+            "reschedule": "sáng thứ Sáu"
+          },
+          {
+            "recipient": "tổ vận hành",
+            "city": "Cần Thơ",
+            "quantity": "40",
+            "goods": "thùng trà",
+            "old_day": "thứ Tư",
+            "new_day": "thứ Bảy",
+            "cause": "phà tạm ngưng",
+            "partner": "đối tác nếm",
+            "reschedule": "chiều thứ Hai"
+          }
+        ]
+      },
+      "checklist": [
+        {
+          "id": "paragraphs",
+          "item": "Đúng 2 đoạn, ngăn bằng một dòng trống.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "exact_paragraphs",
+          "count": 2
+        },
+        {
+          "id": "lead_sentences",
+          "item": "Đoạn 1 đúng 3 câu.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "exact_sentences",
+          "count": 3,
+          "paragraph": 1
+        },
+        {
+          "id": "sentence_1",
+          "item": "Câu 1 có \"{recipient}\", \"{quantity}\" và \"{new_day}\".",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "sentence_contains",
+          "paragraph": 1,
+          "sentence": 1,
+          "phrases": ["{recipient}", "{quantity}", "{new_day}"]
+        },
+        {
+          "id": "sentence_2",
+          "item": "Câu 2 có \"{partner}\" và \"{reschedule}\".",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "sentence_contains",
+          "paragraph": 1,
+          "sentence": 2,
+          "phrases": ["{partner}", "{reschedule}"]
+        },
+        {
+          "id": "sentence_3",
+          "item": "Câu 3 có từ \"không\".",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "sentence_contains",
+          "paragraph": 1,
+          "sentence": 3,
+          "phrases": ["không"]
+        },
+        {
+          "id": "banned",
+          "item": "Không xin lỗi, không kính gửi, không trân trọng, không emoji.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "banned",
+          "phrases": ["xin lỗi", "kính gửi", "trân trọng"],
+          "emoji": true
+        },
+        {
+          "id": "length",
+          "item": "Đoạn 2 dài từ 40 đến 80 từ.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "word_range",
+          "paragraph": 2,
+          "min": 40,
+          "max": 80
+        },
+        {
+          "id": "partner_again",
+          "item": "Đoạn 2 có \"{partner}\".",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "paragraph_contains",
+          "paragraph": 2,
+          "phrases": ["{partner}"]
+        },
+        {
+          "id": "plan",
+          "item": "Đoạn 2 là việc sẽ làm trong lúc chờ, không bịa nguyên nhân khác ngoài {cause}.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Đoạn 2 nói các việc cụ thể tổ sẽ làm, và không thêm nguyên nhân nào khác.",
+            "1": "Có việc sẽ làm nhưng còn chung, hoặc lặp lại đoạn 1 gần như nguyên văn.",
+            "0": "Không có kế hoạch, hoặc bịa thêm một nguyên nhân khác."
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_9_revision",
+      "title": "Viết lại một đoạn hỏng",
+      "objective": "Giữ tên và sự thật được chọn, bỏ mốc sai, và viết thành hai đoạn đủ dài để đọc.",
+      "prompt": "Hãy viết lại đoạn sau thành đúng 2 đoạn, ngăn bằng một dòng trống, giọng lịch sự, tổng cộng từ 50 đến {max_words} từ.\nĐoạn gốc: \"{source}\"\nRàng buộc:\n- Giữ nguyên tên \"{name}\".\n- Lấy sự thật \"{truth}\" và bỏ hẳn \"{falsehood}\".\n- Đoạn 1 chỉ nói sự thật đã chọn. Đoạn 2 nhận việc còn lại và nói cách xử lý.\n- Không dùng từ \"{english}\". Cụm \"{repeat}\" xuất hiện nhiều nhất một lần.",
+      "slots": {
+        "scenario": [
+          {
+            "source": "Cà phê Giấc mở cửa lúc 7h sáng mà cũng mở cửa lúc 9h, quán này quán này pha chậm lắm, khách đợi hoài, make it nhanh lên nha.",
+            "name": "Cà phê Giấc",
+            "truth": "7h",
+            "falsehood": "9h",
+            "english": "make",
+            "repeat": "quán này",
+            "max_words": "120"
+          },
+          {
+            "source": "Tiệm Hoa Sữa nhận đặt bánh lúc 8h mà cũng nhận lúc 11h, chỗ này chỗ này giao trễ hoài, please làm nhanh giúp.",
+            "name": "Tiệm Hoa Sữa",
+            "truth": "8h",
+            "falsehood": "11h",
+            "english": "please",
+            "repeat": "chỗ này",
+            "max_words": "120"
+          }
+        ]
+      },
+      "checklist": [
+        {
+          "id": "paragraphs",
+          "item": "Đúng 2 đoạn.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "exact_paragraphs",
+          "count": 2
+        },
+        {
+          "id": "length",
+          "item": "Dài từ 50 đến {max_words} từ.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "word_range",
+          "min": 50,
+          "max": "{max_words}"
+        },
+        {
+          "id": "name",
+          "item": "Giữ tên \"{name}\".",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "phrase_present",
+          "phrase": "{name}"
+        },
+        {
+          "id": "truth",
+          "item": "Có mốc \"{truth}\" và không còn \"{falsehood}\".",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "token_limits",
+          "limits": [
+            {"phrase": "{truth}", "count": 1},
+            {"phrase": "{falsehood}", "count": 0}
+          ]
+        },
+        {
+          "id": "noise",
+          "item": "Không có \"{english}\", và \"{repeat}\" xuất hiện nhiều nhất một lần.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "token_limits",
+          "limits": [
+            {"phrase": "{english}", "count": 0},
+            {"phrase": "{repeat}", "at_most": 1}
+          ]
+        },
+        {
+          "id": "roles",
+          "item": "Đoạn 1 chỉ nói sự thật đã chọn. Đoạn 2 nhận việc còn lại và nói cách xử lý, giọng lịch sự.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Đoạn 1 không lan sang lời phàn nàn. Đoạn 2 nhận việc và nói một cách xử lý cụ thể, lịch sự.",
+            "1": "Đúng hướng nhưng hai đoạn còn lẫn việc, hoặc cách xử lý còn chung.",
+            "0": "Không tách vai hai đoạn, hoặc vẫn là giọng đoạn gốc."
+          }
+        }
+      ]
+    },
+    {
+      "id": "test_10_dialogue",
+      "title": "Hội thoại sáu lượt",
+      "objective": "Khung người nói và số lần một từ khóa do mã đếm. Việc khách than đổi theo vòng.",
+      "prompt": "Hãy viết hội thoại đúng 6 lượt về {situation}.\nRàng buộc:\n- Đúng thứ tự nhãn: \"Khách:\", \"Chủ quán:\", \"Khách:\", \"Chủ quán:\", \"Khách:\", \"Chủ quán:\".\n- Mỗi lượt đúng một câu. Không lời dẫn, không ngoặc đơn.\n- Trong cả đoạn, từ \"{keyword}\" xuất hiện đúng một lần.\n- Lượt 3 và lượt 5 của Khách phải nhận, từ chối, hoặc hỏi một việc cụ thể, không mở lại lời than bằng từ \"{keyword}\".\n- Lượt 6 phải nêu một món thay thế và một giá có chữ \"đồng\".",
+      "slots": {
+        "scenario": [
+          {
+            "situation": "một ly nước quá ngọt",
+            "keyword": "ngọt"
+          },
+          {
+            "situation": "một tô phở quá mặn",
+            "keyword": "mặn"
+          }
+        ]
+      },
+      "checklist": [
+        {
+          "id": "turns",
+          "item": "Đúng 6 lượt, đúng người, mỗi lượt một câu, không lời dẫn.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "dialogue",
+          "speakers": ["Khách", "Chủ quán", "Khách", "Chủ quán", "Khách", "Chủ quán"],
+          "sentences_each": 1
+        },
+        {
+          "id": "keyword",
+          "item": "Từ \"{keyword}\" xuất hiện đúng một lần.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "keyword_count",
+          "keyword": "{keyword}",
+          "count": 1
+        },
+        {
+          "id": "price",
+          "item": "Lượt 6 có giá kèm chữ đồng.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "turn_matches",
+          "turn": 6,
+          "pattern": "\\d[\\d.]*\\s*đồng"
+        },
+        {
+          "id": "parens",
+          "item": "Không có ngoặc đơn.",
+          "kind": "mechanical",
+          "max_points": 1,
+          "rule": "absent_chars",
+          "chars": "()（）"
+        },
+        {
+          "id": "exchange",
+          "item": "Lượt 3 và lượt 5 thực sự nhận, từ chối, hoặc hỏi một việc. Lời thoại nghe như nói, không như công văn.",
+          "kind": "quality",
+          "max_points": 2,
+          "anchors": {
+            "2": "Hai lượt của Khách sau lượt đầu đi tiếp câu chuyện, và hai bên nói như lời thoại.",
+            "1": "Có nhận hoặc từ chối, nhưng một lượt còn lặp lời than hoặc nghe như mẫu đơn.",
+            "0": "Khách chỉ than lại, hoặc toàn bài là văn bản hành chính."
+          }
+        }
+      ]
+    }
+  ]
+}

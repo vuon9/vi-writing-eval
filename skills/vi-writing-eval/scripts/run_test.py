@@ -254,10 +254,12 @@ def save_run(run_data: dict, out_dir: Path, suite_name: str) -> Path:
     full_payload = {
         "run_id": run_id,
         "timestamp": now.isoformat(),
-        "suite": suite_name,
+        "suite": run_data.get("suite_revision") or suite_name,
         "metadata": run_data["metadata"],
         "outputs": run_data["outputs"],
     }
+    if run_data.get("draw"):
+        full_payload["draw"] = run_data["draw"]
 
     file_path = out_dir / f"{run_id}.json"
     file_path.write_text(json.dumps(full_payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -278,6 +280,8 @@ def main():
     parser.add_argument("--cost-per-1m-in", type=float, default=0.0, help="USD cost per 1M input tokens")
     parser.add_argument("--cost-per-1m-out", type=float, default=0.0, help="USD cost per 1M output tokens")
     parser.add_argument("--manual", action="store_true", help="Manual copy-paste interactive mode")
+    parser.add_argument("--seed", type=int, help="Draw a fresh surface for every template. The same seed asks every model the same questions.")
+    parser.add_argument("--round", dest="round_path", help="JSON draw to reuse. Omit both this and --seed to use the pinned round.")
 
     args = parser.parse_args()
 
@@ -287,10 +291,40 @@ def main():
         sys.exit(1)
 
     try:
-        suite_tests = json.loads(suite_path.read_text(encoding="utf-8"))
+        document = json.loads(suite_path.read_text(encoding="utf-8"))
     except Exception as exc:
         print(f"Error reading suite file: {exc}", file=sys.stderr)
         sys.exit(1)
+    if isinstance(document, list):
+        document = {"revision": suite_path.stem, "protocol": "", "tests": document}
+
+    from scoring import SuiteError, draw_slots, load_round, materialize
+
+    try:
+        if args.seed is not None and args.round_path:
+            print("Error: pass either --seed or --round, not both.", file=sys.stderr)
+            sys.exit(1)
+        if args.round_path:
+            chosen = load_round(Path(args.round_path))
+            slots = chosen["slots"]
+            round_id = chosen.get("round_id") or Path(args.round_path).stem
+            seed = chosen.get("seed")
+        elif args.seed is not None:
+            slots = draw_slots(document, args.seed)
+            round_id = f"seed-{args.seed}"
+            seed = args.seed
+        else:
+            chosen = load_round()
+            slots = chosen["slots"]
+            round_id = chosen.get("round_id") or "pinned-original"
+            seed = chosen.get("seed")
+        concrete = materialize(document, slots)
+    except SuiteError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        sys.exit(1)
+
+    suite_tests = concrete["tests"]
+    print(f"Round: {round_id}")
 
     if not args.manual and not args.model:
         print("Error: --model is required for automated test runs. Use --manual for manual input.", file=sys.stderr)
@@ -301,9 +335,10 @@ def main():
     else:
         run_data = run_automated(args, suite_tests)
 
+    run_data["suite_revision"] = document.get("revision") or suite_path.stem
+    run_data["draw"] = {"round_id": round_id, "seed": seed, "slots": slots}
     out_dir = Path(args.out_dir)
-    suite_name = suite_path.stem
-    saved_path = save_run(run_data, out_dir, suite_name)
+    saved_path = save_run(run_data, out_dir, run_data["suite_revision"])
     print(f"\nSaved run file to: {saved_path}")
     print(f"Run ID: {saved_path.stem}")
     print("Pass this file to judge_run.py for evaluation.")

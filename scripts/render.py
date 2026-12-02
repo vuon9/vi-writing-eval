@@ -24,8 +24,11 @@ from leaderboard import (  # noqa: E402
     fmt_money,
     latest_per_model,
     load_entries,
+    ordered_ids,
     ranked,
     slugify,
+    suite_revision,
+    suite_size,
     total_tests,
 )
 
@@ -43,15 +46,18 @@ def model_cell(entry: dict) -> str:
 
 def summary_table(entries: list[dict]) -> str:
     lines = [
-        "| Rank | Model | Provider | Strict pass | Nuance | Latency | Cost | Judge | Protocol | Badges |",
-        "|:--:|:--|:--|:--:|:--:|--:|--:|:--|:--|:--|",
+        "| Rank | Model | Provider | Strict pass | Points | Nuance | Coverage | Latency | Cost | Judge | Protocol | Badges |",
+        "|:--:|:--|:--|:--:|:--:|:--:|:--:|--:|--:|:--|:--|:--|",
     ]
+    size = suite_size()
     for i, e in enumerate(ranked(entries), 1):
         judge = e.get("judge", {}).get("model", "n/a")
         protocol = e.get("judge", {}).get("protocol", "n/a")
         lines.append(
             f"| {i} | {model_cell(e)} | {cell(e['provider'])} "
-            f"| {e['strict_pass_count']}/{total_tests(e)} | {e['nuance_score']:.1f}% "
+            f"| {e['strict_pass_count']}/{total_tests(e)} "
+            f"| {e['points_awarded']}/{e['points_possible']} | {e['nuance_score']:.1f}% "
+            f"| {total_tests(e)}/{size} "
             f"| {e['elapsed_seconds']:.1f}s | {fmt_money(e)} | {cell(judge)} "
             f"| {cell(protocol)} | {badge_text(e)} |"
         )
@@ -59,12 +65,12 @@ def summary_table(entries: list[dict]) -> str:
 
 
 def per_test_table(entries: list[dict]) -> str:
-    test_ids: list[str] = []
+    seen: list[str] = []
     for entry in entries:
         for tid in entry["test_scores"]:
-            if tid not in test_ids:
-                test_ids.append(tid)
-    test_ids.sort()
+            if tid not in seen:
+                seen.append(tid)
+    test_ids = ordered_ids(seen)
 
     header = "| Model | " + " | ".join(cell(t) for t in test_ids) + " |"
     sep = "|:--|" + ":--:|" * len(test_ids)
@@ -78,9 +84,9 @@ def per_test_table(entries: list[dict]) -> str:
             elif score.get("strict_pass"):
                 marks.append("pass")
             else:
-                marks.append(
-                    f"fail ({score.get('passed_checks', '?')}/{score.get('total_checks', '?')})"
-                )
+                got = score.get("points", score.get("passed_checks", "?"))
+                total = score.get("max_points", score.get("total_checks", "?"))
+                marks.append(f"fail ({got}/{total})")
         lines.append(f"| {model_cell(e)} | " + " | ".join(marks) + " |")
     return "\n".join(lines)
 
@@ -88,7 +94,8 @@ def per_test_table(entries: list[dict]) -> str:
 def failure_table(entries: list[dict]) -> str:
     rows = []
     for e in ranked(entries):
-        for tid, score in sorted(e["test_scores"].items()):
+        for tid in ordered_ids(e["test_scores"]):
+            score = e["test_scores"][tid]
             if score.get("strict_pass"):
                 continue
             for check in score.get("checks", []):
@@ -115,9 +122,12 @@ def render(entries: list[dict]) -> str:
             "",
             "## Leaderboard",
             "",
-            f"{len(entries)} models, latest run each, judged blind against the "
-            "20-point rubric. The model name links to a full report with the "
-            "prompts, the completions, and every judge verdict.",
+            f"{len(entries)} models, latest run each. Nuance is awarded points "
+            "over the points possible on the tests in that run. Coverage "
+            f"is how many of the {suite_size()} templates in `{suite_revision()}` "
+            "were in the run. A round fills the slots; compare rows that share "
+            "a judge, a protocol, and a round. The model name links to the "
+            "prompts, the completions, and every verdict.",
             "",
             summary_table(entries),
             "",
@@ -137,7 +147,7 @@ def render(entries: list[dict]) -> str:
             "- `[Speed Demon]` lowest latency among runs at or above "
             f"{FREE_NUANCE_FLOOR:.0f}% Nuance.",
             "",
-            "Scores are only comparable between rows that share a judge and protocol.",
+            "Scores are only comparable between rows that share a judge, a protocol, and a round.",
             "",
             END,
         ]

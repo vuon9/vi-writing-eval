@@ -16,6 +16,8 @@ on:
       - scores/**
       - reports/**
       - scripts/**
+      - skills/**
+      - tests/**
       - README.md
   pull_request:
     paths:
@@ -24,6 +26,8 @@ on:
       - scores/**
       - reports/**
       - scripts/**
+      - skills/**
+      - tests/**
       - README.md
   workflow_dispatch:
 
@@ -40,6 +44,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Validate the suite and the audit
+        run: python3 -m unittest tests.test_eval
       - name: Verify the README tables match leaderboard.json
         run: python3 scripts/render.py --check
       - name: Verify the per-model reports match leaderboard.json
